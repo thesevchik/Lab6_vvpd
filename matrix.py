@@ -1,5 +1,9 @@
-def change_nums():
+import numpy
 
+def change_nums(matrix):
+    matrix = numpy.array(matrix)
+    matrix[matrix < 10] = 42
+    return matrix
 
 def substract_last_row():
 
