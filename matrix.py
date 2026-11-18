@@ -12,12 +12,13 @@ def substract_last_row(matrix):
     newmatrix[-1] = last_row
     return newmatrix
 
-def show_rows_with_ten():
-    pass
+def show_rows_with_ten(matrix):
+    matrix = numpy.array(matrix)
+    row_indicies = numpy.where(matrix == 10)
+    return int(row_indicies[0][0]) + 1, int(row_indicies[0][1]) + 1
 
 def find_column_with_max_elem():
     pass
 
 def change_by_secondary_diagonal():
     pass
-
