@@ -17,8 +17,10 @@ def show_rows_with_ten(matrix):
     row_indicies = numpy.where(matrix == 10)
     return int(row_indicies[0][0]) + 1, int(row_indicies[0][1]) + 1
 
-def find_column_with_max_elem():
-    pass
+def find_column_with_max_elem(matrix):
+    matrix = numpy.array(matrix)
+    column_sums = matrix.sum(axis=0)
+    return matrix[:,column_sums.argmax()]
 
 def change_by_secondary_diagonal():
     pass
