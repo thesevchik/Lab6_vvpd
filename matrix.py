@@ -22,5 +22,10 @@ def find_column_with_max_elem(matrix):
     column_sums = matrix.sum(axis=0)
     return matrix[:,column_sums.argmax()]
 
-def change_by_secondary_diagonal():
-    pass
+def change_by_secondary_diagonal(matrix):
+    matrix = numpy.array(matrix)
+    n = matrix.shape[0]
+    for i in range(n):
+        for j in range(n - i):
+            matrix[i][j], matrix[n - 1 - j][n - 1 - i] = matrix[n - 1 - j][n - 1 - i], matrix[i][j]
+    return matrix
