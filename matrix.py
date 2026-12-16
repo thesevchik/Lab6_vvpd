@@ -1,4 +1,31 @@
 import numpy
+from random import random
+
+def create_by_hand(rows: int, columns: int):
+
+    matr = [[0 for _ in range (columns)] for _ in range(rows)]
+    for i in range(rows):
+        for j in range(columns):
+            value = input(f"Введите число на позицию {i}{j}: ")
+            try:
+                value = float(value)
+            except ValueError:
+                print("Введите число")
+            matr[i][j] = value
+    return matr
+
+def auto_create(rows, columns):
+    matr = [[0 for _ in range(columns)] for _ in range(rows)]
+    for i in range(rows):
+        for j in range(columns):
+            value = random() * 100
+            matr[i][j] = value
+    return matr
+
+def show_matrix(matrix):
+    for i in matrix:
+        for j in i:
+            print(j)
 
 def change_nums(matrix):
     matrix = numpy.array(matrix)
