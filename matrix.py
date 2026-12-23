@@ -10,7 +10,7 @@ def create_by_hand(rows: int, columns: int):
             try:
                 value = float(value)
             except ValueError:
-                print("Введите число")
+                raise ValueError("Число введите")
             matr[i][j] = value
     return matr
 
@@ -24,8 +24,7 @@ def auto_create(rows, columns):
 
 def show_matrix(matrix):
     for i in matrix:
-        for j in i:
-            print(j)
+        print(i)
 
 def change_nums(matrix):
     matrix = numpy.array(matrix)
@@ -41,8 +40,12 @@ def substract_last_row(matrix):
 
 def show_rows_with_ten(matrix):
     matrix = numpy.array(matrix)
-    row_indicies = numpy.where(matrix == 10)
-    return int(row_indicies[0][0]) + 1, int(row_indicies[0][1]) + 1
+    mask = numpy.any(matrix == 10, axis=1)
+    row_indicies = numpy.where(mask)[0]
+    if row_indicies.size == 0:
+        return "Нет таких строк"
+    rows = matrix[row_indicies]
+    return rows
 
 def find_column_with_max_elem(matrix):
     matrix = numpy.array(matrix)
